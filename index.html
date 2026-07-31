@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#5b21b6,#b91c1c,#4c0519);
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:40px;
+    text-shadow:0 0 15px rgba(255,255,255,.2);
+}
+
+.botoes{
+    position:relative;
+    width:350px;
+    height:180px;
+    margin:auto;
+}
+
+button{
+    border:none;
+    padding:15px 40px;
+    border-radius:40px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.25s;
+    font-weight:bold;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+#sim{
+    background:white;
+    color:#8b0000;
+}
+
+#sim:hover{
+    transform:scale(1.08);
+}
+
+#nao{
+    position:absolute;
+    left:210px;
+    top:0;
+    background:#ff3b5f;
+    color:white;
+}
+
+.resultado{
+    display:none;
+    animation:aparecer .7s ease;
+}
+
+.resultado img{
+    width:320px;
+    border-radius:20px;
+    margin-top:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.resultado h2{
+    margin-top:25px;
+    font-size:3rem;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="inicio">
+
+<h1>Aceita namorar comigo?</h1>
+
+<div class="botoes">
+
+<button id="sim">Sim</button>
+
+<button id="nao">Não</button>
+
+</div>
+
+</div>
+
+<div class="resultado" id="resultado">
+
+<h2>Ja que você aceitou por vontade propria, rsrs</h2>
+
+<img src="gatinho.png" alt="gatinho">
+
+</div>
+
+</div>
+
+<script>
+
+const btnNao = document.getElementById("nao");
+const area = document.querySelector(".botoes");
+
+function fugir(){
+
+    const largura = area.clientWidth - btnNao.offsetWidth;
+    const altura = area.clientHeight - btnNao.offsetHeight;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    btnNao.style.left = x + "px";
+    btnNao.style.top = y + "px";
+}
+
+btnNao.addEventListener("mouseenter", fugir);
+btnNao.addEventListener("click", fugir);
+
+document.getElementById("sim").onclick = ()=>{
+
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("resultado").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
